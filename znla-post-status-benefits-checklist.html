@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlocked — ZNLA Post-Status Benefits Checklist</title>
+<style>
+  :root {
+    --dusky-mauve: #A2666B;
+    --coral: #E57A62;
+    --sunset-orange: #FD8842;
+    --golden-amber: #FC9E41;
+    --deep-amber: #FB7F24;
+    --espresso: #3B1006;
+    --white: #FFFFFF;
+    --cream-card: #FFFBF6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, var(--dusky-mauve) 0%, var(--coral) 30%, var(--sunset-orange) 60%, var(--golden-amber) 100%);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    color: var(--espresso);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .header { text-align: center; color: var(--white); padding: 20px 12px 22px; }
+  .header .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; margin-bottom: 8px; }
+  .header h1 { font-size: 28px; font-weight: 800; line-height: 1.25; text-shadow: 0 2px 8px rgba(59,16,6,0.25); }
+  .header p { margin-top: 10px; font-size: 15px; opacity: 0.95; line-height: 1.5; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; overflow-x: auto; padding-bottom: 4px; }
+  .tab {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.25);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    white-space: nowrap;
+  }
+  .tab.active { background: var(--cream-card); color: var(--espresso); border-color: var(--cream-card); }
+
+  .progress-card {
+    background: var(--cream-card);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(59,16,6,0.15);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .stamp {
+    flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%;
+    border: 3px solid var(--deep-amber); display: flex; align-items: center;
+    justify-content: center; font-weight: 800; font-size: 16px; color: var(--deep-amber);
+    transform: rotate(-8deg);
+  }
+  .progress-info { flex: 1; }
+  .progress-info .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dusky-mauve); font-weight: 700; margin-bottom: 4px; }
+  .progress-bar-bg { background: #F0E4DA; border-radius: 8px; height: 8px; overflow: hidden; }
+  .progress-bar-fill { background: linear-gradient(90deg, var(--sunset-orange), var(--deep-amber)); height: 100%; border-radius: 8px; transition: width 0.4s ease; }
+
+  .stage-banner {
+    background: var(--espresso);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .stage-banner strong { color: var(--golden-amber); }
+
+  .section {
+    background: var(--cream-card);
+    border-radius: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(59,16,6,0.12);
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; user-select: none;
+  }
+  .section-title { font-size: 16px; font-weight: 800; color: var(--espresso); }
+  .section-sub { font-size: 12.5px; color: var(--dusky-mauve); margin-top: 2px; }
+  .section-count { font-size: 12px; font-weight: 700; color: var(--white); background: var(--sunset-orange); border-radius: 20px; padding: 3px 10px; white-space: nowrap; margin-left: 10px; }
+  .chevron { transition: transform 0.25s ease; color: var(--dusky-mauve); font-size: 14px; margin-left: 8px; }
+  .section.open .chevron { transform: rotate(180deg); }
+  .section-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .section.open .section-body { max-height: 3000px; }
+
+  .item { display: flex; gap: 12px; padding: 14px 20px; border-top: 1px solid #F2E5D8; align-items: flex-start; }
+  .checkbox {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--deep-amber);
+    margin-top: 1px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    background: var(--white); transition: background 0.15s ease;
+  }
+  .checkbox.checked { background: var(--deep-amber); color: var(--white); font-weight: 800; }
+  .item-text { flex: 1; }
+  .item-title { font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+  .item-title.done { text-decoration: line-through; opacity: 0.55; }
+  .item-detail { font-size: 13px; color: #6B4A3E; margin-top: 4px; line-height: 1.5; }
+
+  .disclaimer { text-align: center; color: var(--white); font-size: 12.5px; line-height: 1.6; margin-top: 28px; padding: 0 20px; opacity: 0.95; }
+  .signoff { text-align: center; color: var(--white); font-size: 15px; font-weight: 700; margin-top: 14px; padding: 0 20px; }
+  .reset-btn {
+    display: block; margin: 24px auto 0; background: rgba(255,255,255,0.15); color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4); padding: 8px 18px; border-radius: 20px; font-size: 12.5px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow">ZNLA · You Made It Here — Now Use It</div>
+    <h1>Unlocked</h1>
+    <p>Every status change opens doors most of us never get told about. Here's what's actually available to you now.</p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="stage-banner" id="stageBanner"></div>
+
+  <div class="progress-card">
+    <div class="stamp" id="stampPct">0%</div>
+    <div class="progress-info">
+      <div class="label" id="progressLabel">0 of 0 checked</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="disclaimer">This is education, not legal or financial advice — benefits vary by employer, state, and individual case. Check your DSO, an immigration attorney, or a financial advisor for your specific situation.</div>
+  <div class="signoff">You didn't come this far to stop learning what you're allowed to do. 🧡</div>
+
+  <button class="reset-btn" onclick="resetAll()">Reset checklist</button>
+</div>
+
+<script>
+const STAGES = [
+  {
+    id: "opt",
+    label: "OPT",
+    banner: "You're on <strong>OPT</strong> — your first real U.S. paycheck stage. This is where financial foundations get built, quietly and early.",
+    sections: [
+      {
+        id: "opt-money",
+        title: "Money Moves",
+        sub: "Foundations most people skip until it's too late",
+        items: [
+          { id:"opt1", title:"Open a checking + savings account with your SSN if you haven't already", detail:"An EAD-eligible SSN unlocks normal U.S. banking — better rates, no international-student workarounds needed." },
+          { id:"opt2", title:"Look into a high-yield savings account for your emergency fund", detail:"Online banks often offer meaningfully higher interest than traditional banks. Compare a few before committing." },
+          { id:"opt3", title:"Get a starter or secured credit card and use it lightly, pay it off monthly", detail:"This is the fastest legitimate way to start a U.S. credit history — which affects apartments, car loans, and eventually mortgages." },
+          { id:"opt4", title:"Track your unemployment days if between OPT jobs", detail:"Standard OPT allows an aggregate cap on unemployment days — know your number so a job search doesn't accidentally cost your status." }
+        ]
+      },
+      {
+        id: "opt-work",
+        title: "Work Benefits to Ask About",
+        sub: "What your employer might already offer",
+        items: [
+          { id:"opt5", title:"Ask HR whether you're eligible for employer health insurance", detail:"Some employers offer coverage from day one; others have a waiting period. Don't assume — ask." },
+          { id:"opt6", title:"Ask if a 401(k) or retirement plan is available to you", detail:"Some employers offer this to OPT employees; contribution eligibility can vary by company policy." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "h1b",
+    label: "H-1B",
+    banner: "You're on <strong>H-1B</strong> — longer runway, deeper employer tie, and the green card conversation gets real.",
+    sections: [
+      {
+        id: "h1b-money",
+        title: "Money Moves",
+        sub: "Longer-term thinking becomes possible",
+        items: [
+          { id:"h1", title:"Increase retirement contributions if your employer offers a 401(k) match", detail:"A match is free money — if you're not contributing enough to get the full match, that's the first thing to fix." },
+          { id:"h2", title:"Revisit your credit-building plan — lenders look more favorably at longer work history", detail:"By this stage, a stronger credit profile can open better rates on a car, apartment, or eventually a mortgage." },
+          { id:"h3", title:"Start a conversation with your employer about long-term sponsorship if you haven't", detail:"H-1B is often a bridge to green card sponsorship. It's worth knowing your employer's typical timeline and process." }
+        ]
+      },
+      {
+        id: "h1b-family",
+        title: "Family & Life Admin",
+        sub: "What becomes possible for people close to you",
+        items: [
+          { id:"h4", title:"Ask an immigration attorney about dependent visa options for a spouse or children", detail:"There are dependent visa categories tied to H-1B status — an attorney can map what applies to your specific family situation." },
+          { id:"h5", title:"Reconsider your lease/housing situation now that income and status are more stable", detail:"Longer-term leases, co-signing, or even starting to research home ownership become more realistic conversations at this stage." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "greencard",
+    label: "Green Card",
+    banner: "You have your <strong>Green Card</strong> — permanent residency. This is the milestone. Here's what actually changes.",
+    sections: [
+      {
+        id: "gc-freedom",
+        title: "What You No Longer Need to Worry About",
+        sub: "The weight that finally lifts",
+        items: [
+          { id:"g1", title:"No more work authorization renewals — you can work for any employer, in any field", detail:"No EAD, no employer sponsorship needed to simply work. This is the freedom most of the earlier checklist items were building toward." },
+          { id:"g2", title:"You can change jobs, careers, or industries without a visa transfer process", detail:"Career flexibility that F-1/OPT/H-1B holders don't have becomes yours." },
+          { id:"g3", title:"You can start or own a business without visa-related restrictions", detail:"Entrepreneurship that was legally complicated on most work visas is now straightforward." }
+        ]
+      },
+      {
+        id: "gc-benefits",
+        title: "Benefits Worth Looking Into",
+        sub: "Things people forget to check",
+        items: [
+          { id:"g4", title:"Check your state's in-state tuition and financial aid eligibility rules", detail:"Rules vary significantly by state — some extend in-state tuition and aid access to permanent residents." },
+          { id:"g5", title:"Ask a financial advisor about IRA and other retirement account options now open to you", detail:"Certain account types have residency-related eligibility rules — worth a check now that your status has changed." },
+          { id:"g6", title:"Look into sponsoring eligible family members if that's part of your plan", detail:"Green card holders can petition for certain family members — an immigration attorney can map the categories and wait times." }
+        ]
+      },
+      {
+        id: "gc-future",
+        title: "Down the Line",
+        sub: "What's ahead, when you're ready for it",
+        items: [
+          { id:"g7", title:"Know your naturalization eligibility timeline", detail:"After a required period of continuous permanent residency, U.S. citizenship becomes an option. An attorney can confirm your specific timeline." },
+          { id:"g8", title:"Revisit international travel rules for green card holders", detail:"Extended time outside the U.S. can affect your status — check re-entry and continuous-residency guidance before long trips home." }
+        ]
+      }
+    ]
+  }
+];
+
+let checked = {};
+let activeStage = STAGES[0].id;
+
+try {
+  const saved = localStorage.getItem('znla-post-status-checklist');
+  if (saved) checked = JSON.parse(saved);
+} catch(e) { checked = {}; }
+
+function save() {
+  try { localStorage.setItem('znla-post-status-checklist', JSON.stringify(checked)); } catch(e) {}
+}
+
+function getStage() {
+  return STAGES.find(s => s.id === activeStage);
+}
+
+function totalItems(stage) {
+  return stage.sections.reduce((sum, s) => sum + s.items.length, 0);
+}
+function checkedCount(stage) {
+  let count = 0;
+  stage.sections.forEach(s => s.items.forEach(i => { if (checked[i.id]) count++; }));
+  return count;
+}
+
+function updateProgress() {
+  const stage = getStage();
+  const total = totalItems(stage);
+  const done = checkedCount(stage);
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('stampPct').textContent = pct + '%';
+  document.getElementById('progressLabel').textContent = done + ' of ' + total + ' checked';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('stageBanner').innerHTML = stage.banner;
+}
+
+function toggleItem(id) {
+  checked[id] = !checked[id];
+  save();
+  renderSections();
+  updateProgress();
+}
+
+function toggleSection(id) {
+  const el = document.getElementById('section-' + id);
+  el.classList.toggle('open');
+}
+
+function resetAll() {
+  checked = {};
+  save();
+  renderSections();
+  updateProgress();
+}
+
+function setStage(id) {
+  activeStage = id;
+  renderTabs();
+  renderSections();
+  updateProgress();
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  STAGES.forEach(stage => {
+    const tab = document.createElement('div');
+    tab.className = 'tab' + (stage.id === activeStage ? ' active' : '');
+    tab.textContent = stage.label;
+    tab.onclick = () => setStage(stage.id);
+    tabs.appendChild(tab);
+  });
+}
+
+function renderSections() {
+  const stage = getStage();
+  const container = document.getElementById('sections');
+  container.innerHTML = '';
+  stage.sections.forEach((section, idx) => {
+    const sectionDone = section.items.filter(i => checked[i.id]).length;
+    const wrap = document.createElement('div');
+    wrap.className = 'section' + (idx === 0 ? ' open' : '');
+    wrap.id = 'section-' + section.id;
+
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.onclick = () => toggleSection(section.id);
+    header.innerHTML = `
+      <div>
+        <div class="section-title">${section.title}</div>
+        <div class="section-sub">${section.sub}</div>
+      </div>
+      <div style="display:flex;align-items:center;">
+        <span class="section-count">${sectionDone}/${section.items.length}</span>
+        <span class="chevron">▾</span>
+      </div>
+    `;
+    wrap.appendChild(header);
+
+    const body = document.createElement('div');
+    body.className = 'section-body';
+    section.items.forEach(item => {
+      const isChecked = !!checked[item.id];
+      const row = document.createElement('div');
+      row.className = 'item';
+      row.innerHTML = `
+        <div class="checkbox ${isChecked ? 'checked' : ''}" onclick="toggleItem('${item.id}')">${isChecked ? '✓' : ''}</div>
+        <div class="item-text">
+          <div class="item-title ${isChecked ? 'done' : ''}">${item.title}</div>
+          <div class="item-detail">${item.detail}</div>
+        </div>
+      `;
+      body.appendChild(row);
+    });
+    wrap.appendChild(body);
+    container.appendChild(wrap);
+  });
+}
+
+renderTabs();
+renderSections();
+updateProgress();
+</script>
+</body>
+</html>
